@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gonzalez Humo - Ejercicio30</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: sans-serif;
+      background-color: #f5f3ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .conv-wrap {
+      max-width: 420px;
+      width: 100%;
+      padding: 2rem;
+      background: #ffffff;
+      border: 1px solid #c4b5fd;
+      border-radius: 12px;
+    }
+    .conv-title {
+      font-size: 20px;
+      font-weight: 500;
+      color: #4c1d95;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    .conv-label {
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .conv-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #c4b5fd;
+      border-radius: 8px;
+      font-size: 15px;
+      background: #faf5ff;
+      color: #1f2937;
+      outline: none;
+      margin-bottom: 1rem;
+    }
+    .conv-input:focus {
+      box-shadow: 0 0 0 3px #d8b4fe55;
+      border-color: #a78bfa;
+    }
+    .conv-btn {
+      width: 100%;
+      padding: 10px 20px;
+      background: #e9d5ff;
+      color: #5b21b6;
+      border: 1px solid #c4b5fd;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .conv-btn:hover { background: #ddd6fe; }
+    .conv-btn:active { transform: scale(0.98); }
+    .conv-result {
+      margin-top: 1.25rem;
+      padding: 1rem 1.25rem;
+      background: #f5f3ff;
+      border: 1px solid #c4b5fd;
+      border-radius: 8px;
+      display: none;
+    }
+    .conv-result-row {
+      font-size: 15px;
+      font-weight: 500;
+      color: #5b21b6;
+      margin-bottom: 6px;
+    }
+    .conv-result-row:last-child { margin-bottom: 0; }
+    .conv-result-label {
+      font-size: 12px;
+      color: #7c3aed;
+      font-weight: 400;
+    }
+    .conv-error {
+      margin-top: 1rem;
+      padding: 10px 14px;
+      background: #fce7f3;
+      border: 1px solid #f9a8d4;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #9d174d;
+      display: none;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="conv-wrap">
+    <p class="conv-title">Generador de usuario</p>
+
+    <form onsubmit="generar(event)">
+      <label class="conv-label" for="nombreInput">Nombre</label>
+      <input type="text" id="nombreInput" class="conv-input" placeholder="ej. Juan" required />
+
+      <label class="conv-label" for="apellidoInput">Apellido</label>
+      <input type="text" id="apellidoInput" class="conv-input" placeholder="ej. Lopez" required />
+
+      <button type="submit" class="conv-btn">Generar</button>
+    </form>
+
+    <div class="conv-result" id="resultBox">
+      <div class="conv-result-row">
+        <span class="conv-result-label">Nombre de usuario:</span><br/>
+        <span id="resultUsuario"></span>
+      </div>
+      <div class="conv-result-row">
+        <span class="conv-result-label">Iniciales: </span><br/>
+        <span id="resultIniciales"></span>
+      </div>
+    </div>
+
+    <div class="conv-error" id="errorBox">
+      Por favor ingresa nombre y apellido.
+    </div>
+  </div>
+
+  <script>
+    function generar(event) {
+      event.preventDefault();
+
+      const nombre = document.getElementById('nombreInput').value.trim();
+      const apellido = document.getElementById('apellidoInput').value.trim();
+      const resultBox = document.getElementById('resultBox');
+      const errorBox = document.getElementById('errorBox');
+
+      resultBox.style.display = 'none';
+      errorBox.style.display = 'none';
+
+      if (nombre === '' || apellido === '') {
+        errorBox.style.display = 'block';
+        return;
+      }
+
+      const usuario = (nombre + apellido).toLowerCase().replace(/\s+/g, '');
+      const inicialesNombre = nombre.trim().split(/\s+/).map(p => p[0].toUpperCase()).join('');
+      const inicialesApellido = apellido.trim().split(/\s+/).map(p => p[0].toUpperCase()).join('');
+      const iniciales = inicialesNombre + inicialesApellido;
+
+      document.getElementById('resultUsuario').textContent = usuario;
+      document.getElementById('resultIniciales').textContent = iniciales;
+      resultBox.style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
